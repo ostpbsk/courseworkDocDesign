@@ -1,0 +1,260 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 246px minmax(0,1fr);
+}
+
+.sidebar {
+  background: #101e2f;
+  color: #b1c2d4;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 28px 16px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 32px;
+  color: #f6fbff;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #0c9c8c;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.brand strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -.7px;
+}
+
+.brand small {
+  display: block;
+  color: #7e96ac;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  color: #7188a0;
+  padding: 0 13px 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #b5c6d7;
+  padding: 12px 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s;
+}
+
+.sidebar-nav a:hover {
+  background: #1b3146;
+  text-decoration: none;
+  color: white;
+}
+
+.sidebar-nav a.active-link {
+  background: #1c3d43;
+  color: #75ddcb;
+  font-weight: 650;
+}
+
+.nav-icon {
+  width: 21px;
+  display: inline-block;
+  text-align: center;
+  font-size: 19px;
+  color: inherit;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #2b3b4d;
+  margin-top: auto;
+  padding: 20px 3px 0;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background: #294358;
+  color: #d4e5f2;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.account {
+  min-width: 0;
+  flex: 1;
+}
+
+.account strong,.account small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account strong {
+  font-size: 13px;
+  color: #f0f7fc;
+}
+
+.account small {
+  font-size: 11px;
+  margin-top: 4px;
+  color: #91a6bb;
+}
+
+.logout {
+  color: #a9bed0;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  padding: 4px 6px;
+}
+
+.logout:hover {
+  color: #fff;
+}
+
+.main-shell {
+  min-width: 0;
+}
+
+.topbar {
+  height: 64px;
+  border-bottom: 1px solid #e0e7ef;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 32px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #64758a;
+}
+
+.breadcrumb span {
+  color: #a7b4c1;
+  margin: 0 9px;
+}
+
+.workspace-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64758a;
+  font-size: 12px;
+}
+
+.workspace-label i {
+  height: 8px;
+  width: 8px;
+  background: #15a887;
+  border-radius: 50%;
+}
+
+.content {
+  padding: 32px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.menu-toggle,.mobile-overlay {
+  display: none!important;
+}
+
+@media(max-width:880px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 246px;
+    height: 100dvh;
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform .2s;
+  }
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  .mobile-overlay {
+    display: block!important;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 25;
+  }
+  .menu-toggle {
+    display: inline-flex!important;
+    padding: 7px 10px!important;
+  }
+  .topbar {
+    padding: 0 18px;
+    height: 58px;
+  }
+  .content {
+    padding: 24px 18px;
+  }
+  .workspace-label {
+    display: none;
+  }
+}
+
+@media(max-width:450px) {
+  .content {
+    padding: 18px 12px;
+  }
+  .breadcrumb {
+    font-size: 12px;
+  }
+}

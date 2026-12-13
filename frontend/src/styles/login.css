@@ -1,0 +1,131 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+}
+
+.login-aside {
+  background: radial-gradient(ellipse at 90% 0%,#16474d 0,transparent 55%),#101e2f;
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #c0d4e2;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 750;
+  color: #f0fafb;
+}
+
+.login-brand span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #0c9c8c;
+  border-radius: 11px;
+}
+
+.login-pitch {
+  max-width: 470px;
+}
+
+.login-pitch h1 {
+  font-size: clamp(38px,5.2vw,70px);
+  color: white;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin: 20px 0;
+}
+
+.login-pitch p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #b8cdd7;
+}
+
+.login-kicker {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 750;
+  color: #0b9585;
+}
+
+.login-aside .login-kicker {
+  color: #72dfce;
+}
+
+.login-line {
+  width: 65px;
+  height: 3px;
+  background: #17b7a1;
+  margin: 30px 0;
+}
+
+.login-pitch>span,.login-aside>small {
+  font-size: 12px;
+  color: #91a9b7;
+}
+
+.login-main {
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+
+.login-form {
+  width: min(100%,400px);
+  display: grid;
+  gap: 19px;
+}
+
+.login-form h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.login-form p {
+  margin: 0 0 5px;
+}
+
+.login-form .btn {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 8px;
+}
+
+.login-form .alert {
+  margin-bottom: 0;
+}
+
+@media(max-width:760px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+  .login-aside {
+    min-height: 240px;
+    padding: 25px;
+    gap: 22px;
+  }
+  .login-pitch h1 {
+    font-size: 35px;
+    margin: 10px 0;
+  }
+  .login-pitch p {
+    font-size: 15px;
+    margin: 0;
+  }
+  .login-line,.login-pitch>span,.login-aside>small {
+    display: none;
+  }
+  .login-main {
+    padding: 35px 22px;
+    align-items: start;
+  }
+}

@@ -1,0 +1,47 @@
+.admin-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.admin-shortcut {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--ink);
+  transition: border-color .15s;
+}
+
+.admin-shortcut:hover {
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.admin-shortcut span {
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.admin-form {
+  border-top: 3px solid var(--primary);
+}
+
+.admin-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.admin-roles p {
+  margin: 8px 0 0;
+}
+
+@media(max-width:650px) {
+  .admin-shortcuts,.admin-roles {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .admin-shortcut {
+    margin-bottom: 10px;
+  }
+}

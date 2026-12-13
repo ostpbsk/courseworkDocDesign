@@ -1,0 +1,162 @@
+.report-types {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.report-type {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.report-type strong,.report-type span {
+  display: block;
+}
+
+.report-type strong {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.report-type span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.report-type.selected {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: #f0faf7;
+}
+
+.report-type.selected strong {
+  color: #0b7469;
+}
+
+.report-filter p {
+  margin: 0;
+}
+
+.report-filter .toolbar {
+  margin-bottom: 13px;
+}
+
+.report-totals {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.report-totals .stat-card {
+  flex: 1;
+  min-width: 150px;
+}
+
+.report-period {
+  margin-top: 6px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.bar-receipt {
+  background: #149d89;
+}
+
+.bar-shipment {
+  background: #6484c6;
+}
+
+.bar-writeoff {
+  background: #d8a358;
+}
+
+.chart-rows {
+  max-height: 390px;
+  overflow-y: auto;
+}
+
+.chart-day {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.chart-date {
+  font-size: 12px;
+  color: var(--muted);
+  align-self: center;
+}
+
+.chart-bars {
+  display: grid;
+  gap: 5px;
+}
+
+.chart-track {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 13px;
+  padding-right: 38px;
+}
+
+.chart-bar {
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.chart-track span {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+@media(max-width:650px) {
+  .report-types {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .report-type {
+    padding: 12px;
+  }
+  .report-totals {
+    gap: 10px;
+  }
+  .report-totals .stat-card {
+    min-width: 120px;
+  }
+  .chart-day {
+    grid-template-columns: 75px 1fr;
+    gap: 8px;
+  }
+}

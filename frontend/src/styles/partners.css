@@ -1,0 +1,12 @@
+.partner-form {
+  border-top: 3px solid var(--primary);
+}
+
+.partners-page .toolbar .field:not(.grow) {
+  min-width: 210px;
+}
+
+.partners-page .data-table td:first-child {
+  min-width: 160px;
+  white-space: normal;
+}

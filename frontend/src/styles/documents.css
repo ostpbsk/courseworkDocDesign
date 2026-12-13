@@ -1,0 +1,8 @@
+.documents-page .document-number {
+  font-weight: 700;
+  font-family: ui-monospace,Consolas,monospace;
+}
+
+.documents-page .toolbar .field:not(.grow) {
+  min-width: 195px;
+}

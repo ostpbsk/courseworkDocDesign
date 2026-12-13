@@ -1,0 +1,51 @@
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0,1.8fr) minmax(280px,1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-notice {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  border-bottom: 1px solid #edf0f4;
+  padding: 14px 0;
+}
+
+.dashboard-notice strong {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 550;
+  display: block;
+}
+
+.dashboard-notice small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.notice-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 27px;
+  height: 27px;
+  background: #fff1db;
+  color: #a05d13;
+  border-radius: 7px;
+  font-weight: 800;
+}
+
+.dashboard-notifications-link {
+  display: flex;
+  margin-top: 20px;
+  width: 100%;
+}
+
+@media(max-width:1180px) {
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+}
