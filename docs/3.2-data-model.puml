@@ -1,0 +1,102 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor #FFF2C8
+skinparam classBorderColor #45576B
+skinparam ArrowColor #45576B
+skinparam linetype ortho
+skinparam nodesep 42
+skinparam ranksep 48
+hide circle
+hide methods
+
+entity "partners" as P {
+  * id : INT [PK]
+  --
+  * name : VARCHAR(180)
+  * kind : VARCHAR(20)
+  * email : VARCHAR(180)
+  * phone : VARCHAR(60)
+  * address : VARCHAR(255)
+  * active : BOOLEAN
+}
+entity "products" as T {
+  * id : INT [PK]
+  --
+  * sku : VARCHAR(80) [UQ]
+  * name : VARCHAR(180)
+  * quantity : INT
+  * min_stock : INT
+  * price : DECIMAL(14,2)
+  * supplier_id : INT [FK]
+  * active : BOOLEAN
+  * created_at : DATETIME(6)
+}
+entity "price_history" as H {
+  * id : INT [PK]
+  --
+  * product_id : INT [FK]
+  * price : DECIMAL(14,2)
+  * effective_at : DATETIME(6)
+}
+entity "users" as U {
+  * id : INT [PK]
+  --
+  * username : VARCHAR(80) [UQ]
+  * password_hash : VARCHAR(255)
+  * role : VARCHAR(20)
+  * active : BOOLEAN
+  * created_at : DATETIME(6)
+}
+entity "movements" as M {
+  * id : INT [PK]
+  --
+  * product_id : INT [FK]
+    partner_id : INT [FK]
+  * user_id : INT [FK]
+  * kind : VARCHAR(20)
+  * quantity : INT
+  * delta : INT
+  * balance_after : INT
+  * unit_price : DECIMAL(14,2)
+  * product_name : VARCHAR(180)
+  * product_sku : VARCHAR(80)
+  * partner_name : VARCHAR(180)
+  * operator_name : VARCHAR(80)
+  * note : TEXT
+  * created_at : DATETIME(6)
+}
+entity "documents" as D {
+  * id : INT [PK]
+  --
+  * movement_id : INT [FK, UQ]
+  * number : VARCHAR(40) [UQ]
+  * kind : VARCHAR(30)
+  * title : VARCHAR(100)
+  * created_at : DATETIME(6)
+}
+entity "notifications" as N {
+  * id : INT [PK]
+  --
+  * product_id : INT [FK]
+  * message : VARCHAR(350)
+  * created_at : DATETIME(6)
+    read_at : DATETIME(6)
+    resolved_at : DATETIME(6)
+}
+' Cardinalities enforced by foreign keys, nullability and uniqueness.
+P ||-right-o{ T
+T ||-up-o{ H
+T ||-down-o{ M
+P |o--o{ M
+M }o-right-|| U
+M ||-down-o| D
+T ||-right-o{ N
+legend bottom
+  PK - первинний ключ     FK - зовнішній ключ     UQ - унікальність
+  Чорна крапка позначає обов'язкове поле (NOT NULL).
+endlegend
+@enduml

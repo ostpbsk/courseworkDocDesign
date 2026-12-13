@@ -1,0 +1,129 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #182D42
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #435871
+skinparam classBackgroundColor #F2F5F9
+skinparam classFontStyle bold
+skinparam arrowColor #465B70
+skinparam arrowFontSize 14
+skinparam nodesep 35
+skinparam ranksep 36
+
+skinparam packageStyle rectangle
+skinparam packageBorderColor #B0BDCA
+skinparam packageBackgroundColor #FCFDFE
+skinparam packageFontColor #3D5367
+hide circle
+hide empty members
+
+!define BLUE #D4E9FF
+!define GOLD #FFEAB1
+!define GREEN #C9F0DF
+!define LILAC #E9DAFF
+
+  class "routes/inventory.py" as InvAPI <<модуль>> {
+    +record_movement()
+    +create_product()
+    +update_product()
+  }
+  class InventoryService {
+    +create_product(data, user) : Product
+    +update_product(product_id, data)
+    +record(data, user, product=None) : Movement
+  }
+  InvAPI .right.> InventoryService
+
+  abstract class MovementStrategy BLUE {
+    +{abstract} validate(partner, note)
+    +{abstract} delta(quantity)
+  }
+  class ReceiptStrategy BLUE
+  class ShipmentStrategy BLUE
+  class WriteOffStrategy BLUE
+  MovementStrategy <|-- ReceiptStrategy
+  MovementStrategy <|-- ShipmentStrategy
+  MovementStrategy <|-- WriteOffStrategy
+
+  class StockSubject GREEN {
+    +observers : StockObserver [0..*]
+    +attach(observer)
+    +detach(observer)
+    +notify(session, product)
+  }
+  abstract class StockObserver GREEN {
+    +{abstract} update(session, product)
+  }
+  class LowStockObserver GREEN {
+    +update(session, product)
+  }
+  StockSubject o-right- StockObserver
+  StockObserver <|-- LowStockObserver
+  class Notification <<ORM>>
+  LowStockObserver ..> Notification
+
+  abstract class DocumentCreator GOLD {
+    +create(movement) : Document
+    +{abstract} create_product() : DocumentProduct
+  }
+  class ReceiptCreator GOLD
+  class ShipmentCreator GOLD
+  class WriteOffCreator GOLD
+  DocumentCreator <|-- ReceiptCreator
+  DocumentCreator <|-- ShipmentCreator
+  DocumentCreator <|-- WriteOffCreator
+  abstract class DocumentProduct GOLD {
+    +{abstract} build(movement) : Document
+  }
+  class ReceiptInvoice GOLD
+  class ShipmentInvoice GOLD
+  class WriteOffAct GOLD
+  ReceiptCreator ..> ReceiptInvoice
+  ShipmentCreator ..> ShipmentInvoice
+  WriteOffCreator ..> WriteOffAct
+  ReceiptInvoice --|> DocumentProduct
+  ShipmentInvoice --|> DocumentProduct
+  WriteOffAct --|> DocumentProduct
+  class Document <<ORM>>
+  DocumentProduct ..> Document
+
+  class "routes/reports.py" as RepAPI <<модуль>> {
+    +report(kind)
+  }
+  abstract class ReportTemplate LILAC {
+    +generate(session, params)
+    +{abstract} validate(params)
+    +{abstract} collect(session, filters)
+    +{abstract} summarize(rows)
+  }
+  class StockReport LILAC {
+    +collect(session, filters)
+    +summarize(rows)
+  }
+  class DynamicsReport LILAC {
+    +collect(session, filters)
+    +summarize(rows)
+  }
+  class ValuationReport LILAC {
+    +collect(session, filters)
+    +summarize(rows)
+  }
+  RepAPI ..> ReportTemplate : REPORTS
+  ReportTemplate <|-- StockReport
+  ReportTemplate <|-- DynamicsReport
+  StockReport <|-- ValuationReport
+
+InventoryService ..> MovementStrategy : STRATEGIES
+InventoryService *-- StockSubject
+InventoryService ..> DocumentCreator : CREATORS
+ReceiptStrategy -[hidden]down-> DocumentCreator
+Notification -[hidden]down-> RepAPI
+
+legend bottom
+  |<#D4E9FF>  **Strategy**  |<#FFEAB1>  **Factory Method**  |<#C9F0DF>  **Observer**  |<#E9DAFF>  **Template Method**  |<#F2F5F9>  **Інші компоненти**  |
+endlegend
+@enduml

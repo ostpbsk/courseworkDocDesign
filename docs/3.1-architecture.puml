@@ -1,0 +1,40 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam packageTitleAlignment left
+skinparam packageBackgroundColor #F7F9FC
+skinparam packageBorderColor #57687A
+skinparam componentBackgroundColor #FFF2C8
+skinparam componentBorderColor #45576B
+skinparam ArrowColor #45576B
+skinparam ArrowFontSize 13
+skinparam ranksep 32
+
+package "Вебклієнт у браузері" {
+  [Vue 3 та Vue Router\nСторінки й форми] as Vue
+  [api.js\nHTTP-клієнт] as Client
+  Vue -right-> Client
+}
+package "Flask" {
+  [REST API   /api\nМаршрути, перевірка JWT і прав доступу] as API
+  [InventoryService\nТовари та складські операції] as Inv
+  [ReportTemplate\nФормування звітів] as Reports
+  [Strategy, Factory Method, Observer\nРух товарів, документи, сповіщення] as Rules
+  [SQLAlchemy ORM\nМоделі та сесія запиту] as ORM #DDEEF2
+  API --> Inv
+  API --> Reports
+  API --> ORM
+  Inv -[hidden]right-> Reports
+  Inv --> Rules
+  Inv --> ORM
+  Rules --> ORM
+  Reports --> ORM
+}
+database "MySQL\nAmazon RDS" as DB #DDEEF2
+Client --> API : HTTP / JSON
+ORM --> DB : PyMySQL / TLS
+@enduml

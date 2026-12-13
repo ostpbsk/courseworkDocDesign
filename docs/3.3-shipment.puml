@@ -1,0 +1,55 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #FFF2C8
+  ParticipantBorderColor #45576B
+  ArrowColor #354C61
+  LifeLineBorderColor #718293
+  GroupHeaderBackgroundColor #DDEEF2
+}
+hide footbox
+actor "Працівник" as User
+participant "Vue 3\nMovements.vue" as UI
+participant "Flask\nREST API" as API
+participant "InventoryService" as S
+participant "Компоненти\nпредметної логіки" as Logic
+database "MySQL\nчерез SQLAlchemy" as DB
+
+User -> UI : Підтвердити\nвідвантаження
+UI -> API : POST /api/movements\nkind = shipment
+API -> API : Перевірити JWT
+API -> DB : Завантажити користувача
+DB --> API : Активний обліковий запис
+API -> S : record(data, user)
+S -> DB : Вибрати товар FOR UPDATE\nі завантажити покупця
+DB --> S : Товар і контрагент
+S -> Logic : ShipmentStrategy.validate()\nта delta(quantity)
+Logic --> S : Зміна = -quantity
+S -> S : Обчислити залишок
+alt Новий залишок від'ємний
+  S --> API : DomainError (409)
+  API -> DB : rollback()
+  API --> UI : 409 Conflict
+  UI --> User : Недостатньо товару
+else Товару достатньо
+  S -> DB : Оновити залишок і записати рух (flush)
+  DB --> S : Ідентифікатор операції
+  S -> Logic : ShipmentCreator.create()
+  Logic --> S : Видаткова накладна
+  S -> S : Додати документ до сесії
+  S -> Logic : StockSubject.notify()
+  Logic -> DB : Запит активних сповіщень
+  DB --> Logic : Результат вибірки
+  Logic -> Logic : LowStockObserver.update()\nОновити сповіщення за потреби
+  Logic --> S : Перевірку завершено
+  S -> DB : flush()
+  S --> API : Об'єкт Movement
+  API -> DB : commit()
+  API --> UI : 201 Created\nДані руху й номер накладної
+  UI --> User : Показати номер\nдокумента
+end
+@enduml

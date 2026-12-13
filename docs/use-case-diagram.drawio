@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
+  <diagram id="use-case-diagram" name="Use Case Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="850" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" value="Warehouse Management System" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=9;fontStyle=1;fontSize=19;fontFamily=Arial;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;container=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="45" width="830" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="catalog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="movement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="documents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="reports">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.92424;exitY=0.41667;exitPerimeter=0;entryX=0.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="employee" target="notices">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.07576;exitY=0.41667;exitPerimeter=0;entryX=1.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="admin" target="products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.07576;exitY=0.41667;exitPerimeter=0;entryX=1.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="admin" target="partners">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.07576;exitY=0.41667;exitPerimeter=0;entryX=1.00000;entryY=0.50000;entryPerimeter=0;" edge="1" parent="1" source="admin" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4a4a4a;strokeWidth=1.5;endArrow=none;startArrow=none;endArrow=block;endFill=0;endSize=12;exitX=0.50000;exitY=0.03125;exitPerimeter=0;entryX=0.50000;entryY=0.03125;entryPerimeter=0;" edge="1" parent="1" source="admin" target="employee">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1153" y="15" />
+              <mxPoint x="99" y="15" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="employee" value="Employee" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=16;fontFamily=Arial;strokeColor=#333333;fillColor=#ffffff;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="66" y="337" width="66" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=16;fontFamily=Arial;strokeColor=#333333;fillColor=#ffffff;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="337" width="66" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="Sign in / sign out" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="100" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="View dashboard and stock" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="179" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" value="View products and partners" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="258" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="movement" value="Record stock movement&lt;br&gt;(receipt, shipment, write-off)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="337" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="View movement history" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="416" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="documents" value="View and print documents" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="495" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Generate stock, dynamics&lt;br&gt;and valuation reports" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="574" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="notices" value="View notifications / mark as read" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="653" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="products" value="Manage products" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="710" y="221" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" value="Manage suppliers and&lt;br&gt;customers" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="710" y="333" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Manage users and roles" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7db;strokeColor=#444444;strokeWidth=1.5;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="710" y="445" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="label13" value="Administrator has all Employee permissions" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#202020;fontFamily=Arial;fontSize=13;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="459.93" y="19" width="330.14" height="21" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
